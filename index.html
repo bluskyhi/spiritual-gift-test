@@ -1,0 +1,1218 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>교회 영적 은사 발견 테스트 (Spiritual Gifts Assessment)</title>
+  <link rel="preconnect" href="https://cdn.jsdelivr.net">
+  <link href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/static/pretendard.css" rel="stylesheet">
+  <style>
+    :root {
+      --primary: #2563eb;
+      --primary-light: #60a5fa;
+      --primary-dark: #1d4ed8;
+      --sky-soft: #f0f7ff;
+      --sky-border: #bfdbfe;
+      --bg: #f8fafc;
+      --card-bg: #ffffff;
+      --text-main: #0f172a;
+      --text-muted: #64748b;
+      --gold: #f59e0b;
+      --silver: #94a3b8;
+      --bronze: #b45309;
+      --radius: 16px;
+      --radius-sm: 10px;
+      --shadow: 0 4px 20px -2px rgba(37, 99, 235, 0.08);
+      --shadow-hover: 0 10px 25px -3px rgba(37, 99, 235, 0.15);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: "Pretendard", -apple-system, BlinkMacSystemFont, system-ui, Roboto, sans-serif;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      background-color: var(--bg);
+      color: var(--text-main);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* 상단 네비게이션 헤더 */
+    header {
+      background: rgba(255, 255, 255, 0.95);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid #e2e8f0;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      padding: 14px 20px;
+    }
+    .header-container {
+      max-width: 800px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+    }
+    .brand-cross {
+      width: 28px;
+      height: 28px;
+      background: var(--primary);
+      color: white;
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      font-size: 16px;
+      box-shadow: 0 2px 8px rgba(37, 99, 235, 0.3);
+    }
+    .brand-title {
+      font-size: 17px;
+      font-weight: 700;
+      color: #1e3a8a;
+    }
+
+    /* 메인 컨테이너 */
+    main {
+      flex: 1;
+      max-width: 800px;
+      width: 100%;
+      margin: 0 auto;
+      padding: 24px 16px 60px;
+    }
+
+    /* 단계별 화면 전환 */
+    .view-section {
+      display: none;
+      animation: fadeIn 0.3s ease forwards;
+    }
+    .view-section.active {
+      display: block;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* 인트로 카드 */
+    .intro-card {
+      background: var(--card-bg);
+      border-radius: var(--radius);
+      padding: 36px 24px;
+      box-shadow: var(--shadow);
+      border: 1px solid #e2e8f0;
+      text-align: center;
+    }
+    .intro-badge {
+      display: inline-block;
+      background: var(--sky-soft);
+      color: var(--primary);
+      font-size: 13px;
+      font-weight: 600;
+      padding: 6px 14px;
+      border-radius: 999px;
+      margin-bottom: 16px;
+      border: 1px solid var(--sky-border);
+    }
+    .intro-title {
+      font-size: 26px;
+      font-weight: 800;
+      color: #1e3a8a;
+      line-height: 1.35;
+      margin-bottom: 12px;
+    }
+    .intro-desc {
+      font-size: 15px;
+      color: var(--text-muted);
+      line-height: 1.6;
+      margin-bottom: 28px;
+    }
+
+    .info-boxes {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 12px;
+      margin-bottom: 30px;
+      text-align: left;
+    }
+    .info-box {
+      background: #f8fafc;
+      padding: 16px;
+      border-radius: var(--radius-sm);
+      border-left: 4px solid var(--primary);
+    }
+    .info-box h4 {
+      font-size: 14px;
+      color: var(--text-main);
+      margin-bottom: 4px;
+    }
+    .info-box p {
+      font-size: 13px;
+      color: var(--text-muted);
+    }
+
+    .form-group {
+      max-width: 380px;
+      margin: 0 auto 28px;
+      text-align: left;
+    }
+    .form-label {
+      display: block;
+      font-size: 14px;
+      font-weight: 600;
+      margin-bottom: 8px;
+      color: var(--text-main);
+    }
+    .form-input {
+      width: 100%;
+      padding: 14px 16px;
+      border: 1.5px solid #cbd5e1;
+      border-radius: var(--radius-sm);
+      font-size: 15px;
+      outline: none;
+      transition: all 0.2s;
+    }
+    .form-input:focus {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.15);
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, #2563eb, #1d4ed8);
+      color: white;
+      border: none;
+      padding: 16px 36px;
+      font-size: 16px;
+      font-weight: 700;
+      border-radius: var(--radius-sm);
+      cursor: pointer;
+      box-shadow: 0 4px 14px rgba(37, 99, 235, 0.35);
+      transition: all 0.2s;
+      width: 100%;
+      max-width: 380px;
+    }
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 20px rgba(37, 99, 235, 0.45);
+    }
+    .btn-primary:active {
+      transform: translateY(0);
+    }
+
+    /* 설문 진행 바 */
+    .progress-bar-container {
+      background: var(--card-bg);
+      border-radius: var(--radius);
+      padding: 16px 20px;
+      margin-bottom: 20px;
+      box-shadow: var(--shadow);
+      border: 1px solid #e2e8f0;
+      position: sticky;
+      top: 66px;
+      z-index: 90;
+    }
+    .progress-info {
+      display: flex;
+      justify-content: space-between;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text-muted);
+      margin-bottom: 8px;
+    }
+    .progress-info span.highlight {
+      color: var(--primary);
+      font-weight: 700;
+    }
+    .progress-track {
+      background: #e2e8f0;
+      height: 8px;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+    .progress-fill {
+      background: linear-gradient(90deg, #60a5fa, #2563eb);
+      height: 100%;
+      width: 0%;
+      border-radius: 999px;
+      transition: width 0.3s ease;
+    }
+
+    /* 척도 안내 바 */
+    .scale-guide-card {
+      background: #f1f5f9;
+      border-radius: var(--radius-sm);
+      padding: 10px 16px;
+      margin-bottom: 18px;
+      display: flex;
+      justify-content: space-around;
+      font-size: 12px;
+      color: #475569;
+      font-weight: 600;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .scale-item {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .scale-badge {
+      display: inline-block;
+      width: 18px;
+      height: 18px;
+      line-height: 18px;
+      text-align: center;
+      background: #cbd5e1;
+      color: #1e293b;
+      border-radius: 50%;
+      font-size: 11px;
+    }
+
+    /* 문항 카드 */
+    .question-card {
+      background: var(--card-bg);
+      border-radius: var(--radius);
+      padding: 22px 20px;
+      margin-bottom: 16px;
+      box-shadow: var(--shadow);
+      border: 1px solid #e2e8f0;
+      transition: all 0.2s;
+    }
+    .question-card.answered {
+      border-left: 4px solid var(--primary);
+    }
+    .question-header {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+    .question-number {
+      background: var(--sky-soft);
+      color: var(--primary);
+      font-weight: 800;
+      font-size: 14px;
+      padding: 4px 10px;
+      border-radius: 8px;
+      flex-shrink: 0;
+    }
+    .question-text {
+      font-size: 16px;
+      font-weight: 600;
+      color: #1e293b;
+      line-height: 1.5;
+    }
+
+    /* 4점 선택지 옵션 */
+    .options-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+    }
+    @media (max-width: 600px) {
+      .options-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+    .option-btn {
+      background: #f8fafc;
+      border: 1.5px solid #e2e8f0;
+      border-radius: var(--radius-sm);
+      padding: 12px 8px;
+      text-align: center;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+    }
+    .option-btn:hover {
+      border-color: var(--primary-light);
+      background: var(--sky-soft);
+    }
+    .option-btn.selected {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: white;
+      box-shadow: 0 4px 10px rgba(37, 99, 235, 0.3);
+    }
+    .option-score {
+      font-size: 15px;
+      font-weight: 800;
+    }
+    .option-label {
+      font-size: 12px;
+      font-weight: 500;
+    }
+    .option-btn.selected .option-label {
+      color: rgba(255, 255, 255, 0.9);
+    }
+
+    /* 단계 이동 버튼 바 */
+    .nav-actions {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      margin-top: 28px;
+    }
+    .btn-secondary {
+      background: white;
+      color: var(--text-muted);
+      border: 1.5px solid #cbd5e1;
+      padding: 14px 28px;
+      font-size: 15px;
+      font-weight: 600;
+      border-radius: var(--radius-sm);
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    .btn-secondary:hover {
+      background: #f1f5f9;
+      color: var(--text-main);
+    }
+    .btn-nav-next {
+      background: var(--primary);
+      color: white;
+      border: none;
+      padding: 14px 32px;
+      font-size: 15px;
+      font-weight: 700;
+      border-radius: var(--radius-sm);
+      cursor: pointer;
+      box-shadow: 0 4px 12px rgba(37, 99, 235, 0.3);
+      transition: all 0.2s;
+      flex: 1;
+      max-width: 240px;
+    }
+    .btn-nav-next:hover {
+      background: var(--primary-dark);
+    }
+    .btn-nav-next:disabled {
+      background: #cbd5e1;
+      cursor: not-allowed;
+      box-shadow: none;
+    }
+
+    /* 결과 페이지 */
+    .result-header {
+      text-align: center;
+      margin-bottom: 28px;
+    }
+    .result-badge {
+      display: inline-block;
+      background: #ecfdf5;
+      color: #059669;
+      font-size: 13px;
+      font-weight: 700;
+      padding: 6px 14px;
+      border-radius: 999px;
+      margin-bottom: 12px;
+      border: 1px solid #a7f3d0;
+    }
+    .result-title {
+      font-size: 26px;
+      font-weight: 800;
+      color: #1e3a8a;
+      margin-bottom: 6px;
+    }
+    .result-subtitle {
+      font-size: 15px;
+      color: var(--text-muted);
+    }
+
+    /* TOP 3 대표 은사 카드 */
+    .top-gifts-container {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 16px;
+      margin-bottom: 32px;
+    }
+    .gift-top-card {
+      background: var(--card-bg);
+      border-radius: var(--radius);
+      padding: 24px;
+      box-shadow: var(--shadow);
+      border: 1.5px solid #e2e8f0;
+      position: relative;
+      overflow: hidden;
+    }
+    .gift-top-card.rank-1 {
+      border-color: #fbbf24;
+      background: linear-gradient(180deg, #fffbeb 0%, #ffffff 100%);
+      box-shadow: 0 8px 30px rgba(245, 158, 11, 0.12);
+    }
+    .rank-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+      margin-bottom: 12px;
+    }
+    .rank-tag.gold {
+      background: #fef3c7;
+      color: #b45309;
+      border: 1px solid #fde68a;
+    }
+    .rank-tag.silver {
+      background: #f1f5f9;
+      color: #475569;
+      border: 1px solid #e2e8f0;
+    }
+    .rank-tag.bronze {
+      background: #ffedd5;
+      color: #9a3412;
+      border: 1px solid #fed7aa;
+    }
+
+    .gift-title-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      margin-bottom: 8px;
+    }
+    .gift-name {
+      font-size: 22px;
+      font-weight: 800;
+      color: #1e293b;
+    }
+    .gift-score-badge {
+      font-size: 16px;
+      font-weight: 800;
+      color: var(--primary);
+    }
+    .gift-meaning {
+      font-size: 14px;
+      color: var(--text-muted);
+      margin-bottom: 14px;
+      line-height: 1.5;
+    }
+    .gift-desc {
+      font-size: 14px;
+      color: #334155;
+      line-height: 1.6;
+      background: white;
+      padding: 14px;
+      border-radius: var(--radius-sm);
+      border: 1px solid #e2e8f0;
+      margin-bottom: 14px;
+    }
+    .keywords-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 12px;
+    }
+    .keyword-pill {
+      background: var(--sky-soft);
+      color: var(--primary-dark);
+      font-size: 12px;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 999px;
+    }
+    .scripture-box {
+      font-size: 13px;
+      color: #475569;
+      border-top: 1px dashed #cbd5e1;
+      padding-top: 10px;
+    }
+
+    /* 19대 은사 전체 랭킹 테이블 / 바 차트 */
+    .all-rankings-section {
+      background: var(--card-bg);
+      border-radius: var(--radius);
+      padding: 24px;
+      box-shadow: var(--shadow);
+      border: 1px solid #e2e8f0;
+      margin-bottom: 32px;
+    }
+    .section-heading {
+      font-size: 18px;
+      font-weight: 800;
+      color: #1e293b;
+      margin-bottom: 6px;
+    }
+    .section-subtext {
+      font-size: 13px;
+      color: var(--text-muted);
+      margin-bottom: 20px;
+    }
+
+    .chart-item {
+      margin-bottom: 14px;
+      cursor: pointer;
+      padding: 6px 10px;
+      border-radius: var(--radius-sm);
+      transition: background 0.15s;
+    }
+    .chart-item:hover {
+      background: #f1f5f9;
+    }
+    .chart-labels {
+      display: flex;
+      justify-content: space-between;
+      font-size: 14px;
+      font-weight: 600;
+      margin-bottom: 6px;
+      color: #334155;
+    }
+    .chart-track {
+      background: #e2e8f0;
+      height: 10px;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+    .chart-bar {
+      background: var(--primary);
+      height: 100%;
+      border-radius: 999px;
+      transition: width 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+    .chart-bar.top1 {
+      background: linear-gradient(90deg, #f59e0b, #fbbf24);
+    }
+    .chart-bar.top23 {
+      background: linear-gradient(90deg, #38bdf8, #2563eb);
+    }
+
+    /* 나눔 및 묵상 카드 */
+    .reflection-card {
+      background: #eff6ff;
+      border-radius: var(--radius);
+      padding: 24px;
+      border: 1px solid #bfdbfe;
+      margin-bottom: 32px;
+    }
+    .reflection-title {
+      font-size: 17px;
+      font-weight: 700;
+      color: #1e40af;
+      margin-bottom: 14px;
+    }
+    .reflection-list {
+      list-style-type: decimal;
+      padding-left: 20px;
+      font-size: 14px;
+      color: #1e3a8a;
+      line-height: 1.8;
+    }
+
+    /* 결과 액션 버튼 */
+    .result-actions {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      align-items: center;
+    }
+    .btn-action-row {
+      display: flex;
+      gap: 12px;
+      width: 100%;
+      max-width: 480px;
+    }
+    .btn-share {
+      flex: 1;
+      background: white;
+      border: 1.5px solid #cbd5e1;
+      padding: 14px;
+      font-size: 15px;
+      font-weight: 700;
+      border-radius: var(--radius-sm);
+      color: var(--text-main);
+      cursor: pointer;
+      text-align: center;
+      transition: all 0.2s;
+    }
+    .btn-share:hover {
+      background: #f8fafc;
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+
+    /* 은사 상세 정보 모달 */
+    .modal-overlay {
+      display: none;
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(15, 23, 42, 0.6);
+      backdrop-filter: blur(4px);
+      z-index: 1000;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+    .modal-overlay.active {
+      display: flex;
+    }
+    .modal-content {
+      background: white;
+      border-radius: var(--radius);
+      max-width: 600px;
+      width: 100%;
+      max-height: 85vh;
+      overflow-y: auto;
+      padding: 28px;
+      position: relative;
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.2);
+    }
+    .modal-close {
+      position: absolute;
+      top: 20px;
+      right: 20px;
+      background: #f1f5f9;
+      border: none;
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      cursor: pointer;
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--text-muted);
+    }
+    .modal-heading {
+      font-size: 22px;
+      font-weight: 800;
+      color: #1e3a8a;
+      margin-bottom: 8px;
+    }
+    .modal-section-title {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--primary);
+      margin-top: 18px;
+      margin-bottom: 8px;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+    .modal-text {
+      font-size: 14px;
+      color: #334155;
+      line-height: 1.6;
+    }
+    .modal-list {
+      padding-left: 20px;
+      font-size: 14px;
+      color: #334155;
+      line-height: 1.7;
+    }
+
+    /* 토스트 알림 */
+    .toast {
+      position: fixed;
+      bottom: 24px;
+      left: 50%;
+      transform: translateX(-50%) translateY(100px);
+      background: #1e293b;
+      color: white;
+      padding: 12px 24px;
+      border-radius: 999px;
+      font-size: 14px;
+      font-weight: 600;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.25);
+      transition: transform 0.3s cubic-bezier(0.18, 0.89, 0.32, 1.28);
+      z-index: 2000;
+    }
+    .toast.show {
+      transform: translateX(-50%) translateY(0);
+    }
+
+    @media print {
+      header, .progress-bar-container, .result-actions, .reflection-card {
+        display: none !important;
+      }
+      body {
+        background: white;
+      }
+      .all-rankings-section {
+        box-shadow: none;
+        border: none;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- 헤더 -->
+  <header>
+    <div class="header-container">
+      <a href="#" class="brand" onclick="location.reload(); return false;">
+        <div class="brand-cross">+</div>
+        <div class="brand-title">교회 영적 은사 발견 테스트</div>
+      </a>
+      <div id="headerStepIndicator" style="display: none; font-size: 13px; font-weight: 600; color: var(--text-muted);">
+        Step <span id="currentStepHeader">1</span>/14
+      </div>
+    </div>
+  </header>
+
+  <main>
+
+    <!-- 1. 시작 인트로 화면 -->
+    <section id="viewIntro" class="view-section active">
+      <div class="intro-card">
+        <span class="intro-badge">133문항 정밀 진단 시스템</span>
+        <h1 class="intro-title">하나님이 주신 고유한 선물,<br>나의 영적 은사 발견하기</h1>
+        <p class="intro-desc">
+          성경에 기록된 19가지 영적 은사 영역을 체계적으로 진단하여<br>
+          내가 속한 공동체와 삶의 자리에서 어떻게 귀하게 쓰임받을 수 있는지 확인해 보세요.
+        </p>
+
+        <div class="info-boxes">
+          <div class="info-box">
+            <h4>총 133개 문항</h4>
+            <p>19개 영역별 각 7문항 정밀 측정</p>
+          </div>
+          <div class="info-box">
+            <h4>소요 시간 10~15분</h4>
+            <p>직관적으로 빠르게 답변하세요</p>
+          </div>
+          <div class="info-box">
+            <h4>4점 척도 (0~3점)</h4>
+            <p>전혀 아님(0)부터 항상 그렇다(3)까지</p>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="userNameInput">응시자 이름 (선택)</label>
+          <input type="text" id="userNameInput" class="form-input" placeholder="이름 또는 직분을 입력하세요 (예: 홍길동 집사)" maxlength="20">
+        </div>
+
+        <button class="btn-primary" onclick="startTest()">테스트 시작하기</button>
+      </div>
+    </section>
+
+    <!-- 2. 설문 진행 화면 -->
+    <section id="viewSurvey" class="view-section">
+      <!-- 고정 진행률 바 -->
+      <div class="progress-bar-container">
+        <div class="progress-info">
+          <span>진행 상황 (<span id="answeredCount">0</span>/133 문항 완료)</span>
+          <span class="highlight"><span id="progressPercent">0</span>%</span>
+        </div>
+        <div class="progress-track">
+          <div id="progressFill" class="progress-fill"></div>
+        </div>
+      </div>
+
+      <!-- 4점 척도 가이드 -->
+      <div class="scale-guide-card">
+        <div class="scale-item"><span class="scale-badge">0</span> 전혀, 절대로 그렇지 않다</div>
+        <div class="scale-item"><span class="scale-badge">1</span> 때때로, 가끔 그렇다</div>
+        <div class="scale-item"><span class="scale-badge">2</span> 대부분, 대체로 그렇다</div>
+        <div class="scale-item"><span class="scale-badge">3</span> 항상 그렇다</div>
+      </div>
+
+      <!-- 문항 렌더링 컨테이너 -->
+      <div id="questionsContainer"></div>
+
+      <!-- 단계 이동 버튼 -->
+      <div class="nav-actions">
+        <button id="btnPrevStep" class="btn-secondary" onclick="prevStep()">이전</button>
+        <button id="btnNextStep" class="btn-nav-next" onclick="nextStep()">다음 단계</button>
+      </div>
+    </section>
+
+    <!-- 3. 결과 리포트 화면 -->
+    <section id="viewResult" class="view-section">
+      <div class="result-header">
+        <span class="result-badge">진단 완료</span>
+        <h1 class="result-title"><span id="resUserName">성도</span> 님의 영적 은사 프로파일</h1>
+        <p class="result-subtitle">133문항 합산 채점 결과 도출된 나의 대표 은사입니다.</p>
+      </div>
+
+      <!-- TOP 3 주은사 / 부은사 카드 -->
+      <div id="topGiftsContainer" class="top-gifts-container"></div>
+
+      <!-- 19대 전체 은사 순위 차트 -->
+      <div class="all-rankings-section">
+        <h3 class="section-heading">19대 영적 은사 전체 순위 및 점수</h3>
+        <p class="section-subtext">항목을 클릭하시면 해당 은사의 상세 해설, 성경 구절, 주의점을 확인할 수 있습니다. (각 은사 만점: 21점)</p>
+        <div id="allRankingsChart"></div>
+      </div>
+
+      <!-- 성찰 및 나눔 질문 (p.6 내용) -->
+      <div class="reflection-card">
+        <h3 class="reflection-title">영적 은사 발견 나눔 및 성찰 질문</h3>
+        <ol class="reflection-list">
+          <li>은사 발견을 통해 나온 결과를 보고, 어떤 생각이 드십니까? 나에 대해 새롭게 이해하게 된 점이 있습니까?</li>
+          <li>나의 현재 은사를 잘 활용하여 좋은 영향력(열매)을 경험한 적이 있습니까?</li>
+          <li>나의 은사로 삶의 자리(일상, 세상)에서 어떻게 사용할 수 있을지 구체적으로 생각해 봅시다.</li>
+          <li>내게 주어진 은사 중 이미 잘 활용하는 은사와, 아직 활용하지 않는 은사(잠자고 있는 은사)는 무엇인지 돌아봅시다.</li>
+          <li>받은 은사를 더 계발하고 훈련받기 위해 어떻게 해야 할지 적어 봅시다.</li>
+        </ol>
+      </div>
+
+      <!-- 하단 액션 버튼 -->
+      <div class="result-actions">
+        <div class="btn-action-row">
+          <button class="btn-share" onclick="copyResultLink()">결과 링크 복사</button>
+          <button class="btn-share" onclick="window.print()">결과지 인쇄 / PDF 저장</button>
+        </div>
+        <button class="btn-primary" onclick="restartTest()">다시 검사하기</button>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- 상세 정보 팝업 모달 -->
+  <div id="detailModal" class="modal-overlay" onclick="closeModal(event)">
+    <div class="modal-content" onclick="event.stopPropagation()">
+      <button class="modal-close" onclick="closeModal()">&times;</button>
+      <div id="modalBody"></div>
+    </div>
+  </div>
+
+  <!-- 토스트 메시지 -->
+  <div id="toast" class="toast">링크가 클립보드에 복사되었습니다.</div>
+
+  <!-- 데이터 파일 로드 -->
+  <script src="data.js"></script>
+
+  <!-- 프론트엔드 핵심 로직 스크립트 -->
+  <script>
+    // 전역 상태 관리
+    const STEP_SIZE = 10; // 페이지당 10문항
+    const TOTAL_QUESTIONS = 133;
+    const TOTAL_STEPS = Math.ceil(TOTAL_QUESTIONS / STEP_SIZE); // 14단계
+
+    let currentStep = 1;
+    let userAnswers = {};
+    const SAMPLE_SHEET_ANSWERS = {"1": 3, "2": 0, "3": 0, "4": 0, "5": 2, "6": 1, "7": 1, "8": 2, "9": 1, "10": 2, "11": 1, "12": 1, "13": 0, "14": 1, "15": 1, "16": 1, "17": 1, "18": 1, "19": 0, "20": 3, "21": 0, "22": 0, "23": 2, "24": 2, "25": 0, "26": 0, "27": 3, "28": 0, "29": 2, "30": 1, "31": 1, "32": 3, "33": 1, "34": 0, "35": 0, "36": 1, "37": 2, "38": 0, "39": 3, "40": 0, "41": 1, "42": 0, "43": 1, "44": 1, "45": 0, "46": 1, "47": 0, "48": 1, "49": 1, "50": 0, "51": 1, "52": 0, "53": 0, "54": 1, "55": 0, "56": 1, "57": 2, "58": 3, "59": 2, "60": 1, "61": 0, "62": 1, "63": 0, "64": 0, "65": 3, "66": 1, "67": 1, "68": 0, "69": 3, "70": 1, "71": 2, "72": 1, "73": 2, "74": 0, "75": 1, "76": 1, "77": 2, "78": 1, "79": 1, "80": 0, "81": 1, "82": 0, "83": 1, "84": 1, "85": 1, "86": 0, "87": 0, "88": 2, "89": 0, "90": 0, "91": 3, "92": 3, "93": 2, "94": 0, "95": 0, "96": 2, "97": 3, "98": 2, "99": 1, "100": 3, "101": 1, "102": 1, "103": 0, "104": 0, "105": 3, "106": 1, "107": 0, "108": 1, "109": 0, "110": 0, "111": 1, "112": 0, "113": 0, "114": 1, "115": 3, "116": 3, "117": 2, "118": 1, "119": 1, "120": 0, "121": 0, "122": 3, "123": 0, "124": 3, "125": 1, "126": 1, "127": 1, "128": 0, "129": 0, "130": 3, "131": 0, "132": 0, "133": 0};
+
+    
+    function loadSampleAndShowResult() {
+      userName = document.getElementById("userNameInput").value.trim() || "마스터";
+      userAnswers = { ...SAMPLE_SHEET_ANSWERS };
+      document.getElementById("viewIntro").classList.remove("active");
+      document.getElementById("viewSurvey").classList.remove("active");
+      finishAndShowResult();
+    }
+ // { questionId: score (0~3) }
+    let userName = "";
+
+    // 1. 테스트 시작
+    function startTest() {
+      const nameInput = document.getElementById("userNameInput").value.trim();
+      userName = nameInput || "성도";
+
+      document.getElementById("viewIntro").classList.remove("active");
+      document.getElementById("viewSurvey").classList.add("active");
+      document.getElementById("headerStepIndicator").style.display = "block";
+
+      currentStep = 1;
+      renderCurrentStep();
+      updateProgress();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    // 2. 현재 스텝 문항 렌더링
+    function renderCurrentStep() {
+      document.getElementById("currentStepHeader").innerText = currentStep;
+      const startIdx = (currentStep - 1) * STEP_SIZE;
+      const endIdx = Math.min(startIdx + STEP_SIZE, TOTAL_QUESTIONS);
+      const stepQuestions = GIFT_QUESTIONS.slice(startIdx, endIdx);
+
+      const container = document.getElementById("questionsContainer");
+      container.innerHTML = "";
+
+      stepQuestions.forEach(q => {
+        const card = document.createElement("div");
+        card.className = "question-card" + (userAnswers[q.id] !== undefined ? " answered" : "");
+        card.id = `qCard_${q.id}`;
+
+        const isAnswered = userAnswers[q.id] !== undefined;
+
+        card.innerHTML = `
+          <div class="question-header">
+            <span class="question-number">${q.id}번</span>
+            <div class="question-text">${q.text}</div>
+          </div>
+          <div class="options-grid">
+            <button type="button" class="option-btn ${userAnswers[q.id] === 0 ? 'selected' : ''}" onclick="selectOption(${q.id}, 0)">
+              <span class="option-score">0점</span>
+              <span class="option-label">전혀 아님</span>
+            </button>
+            <button type="button" class="option-btn ${userAnswers[q.id] === 1 ? 'selected' : ''}" onclick="selectOption(${q.id}, 1)">
+              <span class="option-score">1점</span>
+              <span class="option-label">가끔</span>
+            </button>
+            <button type="button" class="option-btn ${userAnswers[q.id] === 2 ? 'selected' : ''}" onclick="selectOption(${q.id}, 2)">
+              <span class="option-score">2점</span>
+              <span class="option-label">대부분</span>
+            </button>
+            <button type="button" class="option-btn ${userAnswers[q.id] === 3 ? 'selected' : ''}" onclick="selectOption(${q.id}, 3)">
+              <span class="option-score">3점</span>
+              <span class="option-label">항상 그렇다</span>
+            </button>
+          </div>
+        `;
+        container.appendChild(card);
+      });
+
+      // 버튼 제어
+      document.getElementById("btnPrevStep").style.visibility = (currentStep === 1) ? "hidden" : "visible";
+      const nextBtn = document.getElementById("btnNextStep");
+      if (currentStep === TOTAL_STEPS) {
+        nextBtn.innerText = "결과 확인하기";
+      } else {
+        nextBtn.innerText = "다음 단계";
+      }
+    }
+
+    // 3. 점수 선택
+    function selectOption(qId, score) {
+      userAnswers[qId] = score;
+
+      // 카드 선택 UI 업데이트
+      const card = document.getElementById(`qCard_${qId}`);
+      if (card) {
+        card.classList.add("answered");
+        const btns = card.querySelectorAll(".option-btn");
+        btns.forEach((btn, idx) => {
+          if (idx === score) {
+            btn.classList.add("selected");
+          } else {
+            btn.classList.remove("selected");
+          }
+        });
+      }
+
+      updateProgress();
+
+      // 다음 미응답 문항으로 자동 스무스 스크롤 안내
+      const startIdx = (currentStep - 1) * STEP_SIZE;
+      const endIdx = Math.min(startIdx + STEP_SIZE, TOTAL_QUESTIONS);
+      for (let i = startIdx + 1; i <= endIdx; i++) {
+        if (userAnswers[i] === undefined) {
+          const nextCard = document.getElementById(`qCard_${i}`);
+          if (nextCard) {
+            const yOffset = -90;
+            const y = nextCard.getBoundingClientRect().top + window.pageYOffset + yOffset;
+            window.scrollTo({ top: y, behavior: 'smooth' });
+          }
+          break;
+        }
+      }
+    }
+
+    // 4. 진행률 업데이트
+    function updateProgress() {
+      const answeredTotal = Object.keys(userAnswers).length;
+      document.getElementById("answeredCount").innerText = answeredTotal;
+      const pct = Math.round((answeredTotal / TOTAL_QUESTIONS) * 100);
+      document.getElementById("progressPercent").innerText = pct;
+      document.getElementById("progressFill").style.width = pct + "%";
+    }
+
+    // 5. 다음 단계 / 이전 단계
+    function nextStep() {
+      // 현재 단계의 미응답 확인
+      const startIdx = (currentStep - 1) * STEP_SIZE;
+      const endIdx = Math.min(startIdx + STEP_SIZE, TOTAL_QUESTIONS);
+      const unAnswered = [];
+      for (let i = startIdx + 1; i <= endIdx; i++) {
+        if (userAnswers[i] === undefined) {
+          unAnswered.push(i);
+        }
+      }
+
+      if (unAnswered.length > 0) {
+        showToast(`아직 답변하지 않은 문항이 있습니다 (${unAnswered.join(", ")}번)`);
+        const firstUnansweredCard = document.getElementById(`qCard_${unAnswered[0]}`);
+        if (firstUnansweredCard) {
+          firstUnansweredCard.scrollIntoView({ behavior: "smooth", block: "center" });
+        }
+        return;
+      }
+
+      if (currentStep < TOTAL_STEPS) {
+        currentStep++;
+        renderCurrentStep();
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      } else {
+        // 모든 문항 완료 -> 결과 산출
+        finishAndShowResult();
+      }
+    }
+
+    function prevStep() {
+      if (currentStep > 1) {
+        currentStep--;
+        renderCurrentStep();
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      }
+    }
+
+    // 6. 점수 계산 및 결과 렌더링
+    function finishAndShowResult() {
+      document.getElementById("viewSurvey").classList.remove("active");
+      document.getElementById("viewResult").classList.add("active");
+      document.getElementById("headerStepIndicator").style.display = "none";
+      document.getElementById("resUserName").innerText = userName;
+
+      // 19개 은사별 점수 합산
+      const categoryScores = GIFT_CATEGORIES.map(cat => {
+        return {
+          ...cat,
+          score: 0,
+          maxScore: 21,
+          questionIds: []
+        };
+      });
+
+      // 133개 문항 순회
+      for (let qId = 1; qId <= TOTAL_QUESTIONS; qId++) {
+        const catIdx = ((qId - 1) % 19);
+        const score = userAnswers[qId] !== undefined ? userAnswers[qId] : 0;
+        categoryScores[catIdx].score += score;
+        categoryScores[catIdx].questionIds.push(qId);
+      }
+
+      // 점수 내림차순 정렬
+      categoryScores.sort((a, b) => b.score - a.score);
+
+      // TOP 3 주은사 / 부은사 카드 렌더링
+      const topContainer = document.getElementById("topGiftsContainer");
+      topContainer.innerHTML = "";
+
+      const topTitles = ["주은사 (1위)", "부은사 (2위)", "부은사 (3위)"];
+      const rankTags = ["gold", "silver", "bronze"];
+
+      for (let i = 0; i < 3; i++) {
+        const g = categoryScores[i];
+        const card = document.createElement("div");
+        card.className = `gift-top-card rank-${i+1}`;
+        card.innerHTML = `
+          <div class="rank-tag ${rankTags[i]}">${topTitles[i]}</div>
+          <div class="gift-title-row">
+            <h2 class="gift-name">${g.name}</h2>
+            <span class="gift-score-badge">${g.score}점 / 21점</span>
+          </div>
+          <div class="gift-meaning">${g.meaning}</div>
+          <div class="gift-desc">${g.description}</div>
+          <div class="keywords-row">
+            ${g.keywords.map(kw => `<span class="keyword-pill">#${kw}</span>`).join("")}
+          </div>
+          <div class="scripture-box">
+            <strong>관련 성경 말씀:</strong> ${g.scriptures}
+          </div>
+        `;
+        topContainer.appendChild(card);
+      }
+
+      // 19개 전체 랭킹 차트 렌더링
+      const chartContainer = document.getElementById("allRankingsChart");
+      chartContainer.innerHTML = "";
+
+      categoryScores.forEach((g, idx) => {
+        const pct = Math.round((g.score / 21) * 100);
+        const barClass = idx === 0 ? "top1" : (idx < 3 ? "top23" : "");
+
+        const item = document.createElement("div");
+        item.className = "chart-item";
+        item.onclick = () => openModal(g.id);
+        item.innerHTML = `
+          <div class="chart-labels">
+            <span><strong>${idx + 1}위.</strong> ${g.name}</span>
+            <span><strong>${g.score}점</strong> (${pct}%)</span>
+          </div>
+          <div class="chart-track">
+            <div class="chart-bar ${barClass}" style="width: ${pct}%"></div>
+          </div>
+        `;
+        chartContainer.appendChild(item);
+      });
+
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    // 7. 모달 열기/닫기
+    function openModal(catId) {
+      const g = GIFT_CATEGORIES.find(c => c.id === catId);
+      if (!g) return;
+
+      const body = document.getElementById("modalBody");
+      body.innerHTML = `
+        <h2 class="modal-heading">${g.name} 은사</h2>
+        <p class="modal-text" style="color: var(--text-muted); margin-bottom: 12px;"><strong>문자적 의미:</strong> ${g.meaning}</p>
+        <div class="modal-desc" style="background: var(--sky-soft); padding: 14px; border-radius: 8px; line-height: 1.6; font-size: 14px; margin-bottom: 14px;">
+          ${g.description}
+        </div>
+
+        <div class="modal-section-title">주요 특징</div>
+        <ul class="modal-list">
+          ${g.traits.map(t => `<li>${t}</li>`).join("")}
+        </ul>
+
+        <div class="modal-section-title" style="color: #dc2626;">주의할 점 (경계해야 할 부분)</div>
+        <ul class="modal-list">
+          ${g.cautions.map(c => `<li>${c}</li>`).join("")}
+        </ul>
+
+        <div class="modal-section-title">핵심 특성 키워드</div>
+        <div class="keywords-row">
+          ${g.keywords.map(kw => `<span class="keyword-pill">#${kw}</span>`).join("")}
+        </div>
+
+        <div class="modal-section-title">성경 참조 구절</div>
+        <p class="modal-text" style="font-weight: 600; color: #1e3a8a;">${g.scriptures}</p>
+      `;
+
+      document.getElementById("detailModal").classList.add("active");
+    }
+
+    function closeModal(e) {
+      if (!e || e.target.id === "detailModal" || e.target.classList.contains("modal-close")) {
+        document.getElementById("detailModal").classList.remove("active");
+      }
+    }
+
+    // 8. 공유 및 토스트
+    function copyResultLink() {
+      navigator.clipboard.writeText(window.location.href).then(() => {
+        showToast("웹사이트 링크가 복사되었습니다.");
+      }).catch(() => {
+        showToast("링크 복사를 지원하지 않는 브라우저입니다.");
+      });
+    }
+
+    function showToast(msg) {
+      const toast = document.getElementById("toast");
+      toast.innerText = msg;
+      toast.classList.add("show");
+      setTimeout(() => {
+        toast.classList.remove("show");
+      }, 2500);
+    }
+
+    function restartTest() {
+      if (confirm("정말로 다시 테스트하시겠습니까? 현재 결과는 초기화됩니다.")) {
+        userAnswers = {};
+        document.getElementById("viewResult").classList.remove("active");
+        document.getElementById("viewIntro").classList.add("active");
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      }
+    }
+  </script>
+</body>
+</html>
