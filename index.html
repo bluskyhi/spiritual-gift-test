@@ -4,6 +4,23 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>교회 영적 은사 발견 테스트 (Spiritual Gifts Assessment)</title>
+  <meta name="description" content="성경에 기록된 19가지 영적 은사를 133문항으로 정밀 진단하고, 나의 주은사·부은사 프로파일을 확인하고 공유해 보세요.">
+  <link rel="canonical" href="https://bluskyhi.github.io/spiritual-gift-test/">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%232563eb'/%3E%3Cpath d='M28 16h8v12h12v8H36v12h-8V36H16v-8h12z' fill='%23ffffff'/%3E%3C/svg%3E">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="ko_KR">
+  <meta property="og:site_name" content="교회 영적 은사 발견 테스트">
+  <meta property="og:title" content="교회 영적 은사 발견 테스트 (133문항 정밀 진단)">
+  <meta property="og:description" content="19가지 성경적 영적 은사를 133문항으로 진단하고, 나의 주은사·부은사 결과와 상세 해설을 바로 확인·공유해 보세요.">
+  <meta property="og:url" content="https://bluskyhi.github.io/spiritual-gift-test/">
+  <meta property="og:image" content="https://bluskyhi.github.io/spiritual-gift-test/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="교회 영적 은사 발견 테스트 - 19가지 영적 은사 133문항 정밀 진단">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="교회 영적 은사 발견 테스트 (133문항 정밀 진단)">
+  <meta name="twitter:description" content="19가지 성경적 영적 은사를 133문항으로 진단하고, 나의 주은사·부은사 결과와 상세 해설을 바로 확인·공유해 보세요.">
+  <meta name="twitter:image" content="https://bluskyhi.github.io/spiritual-gift-test/og-image.png">
   <link rel="preconnect" href="https://cdn.jsdelivr.net">
   <link href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/static/pretendard.css" rel="stylesheet">
   <style>
@@ -716,6 +733,65 @@
       line-height: 1.7;
     }
 
+    /* 진행 복원 배너 */
+    .resume-banner {
+      background: var(--sky-soft);
+      border: 1.5px solid var(--sky-border);
+      border-radius: var(--radius-sm);
+      padding: 16px 18px;
+      margin: 0 auto 24px;
+      max-width: 460px;
+      text-align: left;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .resume-banner-text strong {
+      display: block;
+      font-size: 14px;
+      color: #1e3a8a;
+      margin-bottom: 4px;
+    }
+    .resume-banner-text span {
+      display: block;
+      font-size: 13px;
+      color: #475569;
+    }
+    .resume-banner-actions {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .btn-resume {
+      flex: 1;
+      min-width: 140px;
+      background: var(--primary);
+      color: #ffffff;
+      border: none;
+      border-radius: 8px;
+      padding: 10px 14px;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .btn-resume:hover {
+      background: var(--primary-dark);
+    }
+    .btn-reset-saved {
+      background: #ffffff;
+      color: #475569;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      padding: 10px 14px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .btn-reset-saved:hover {
+      background: #f8fafc;
+      color: var(--text-main);
+    }
+
     /* 토스트 알림 */
     .toast {
       position: fixed;
@@ -729,19 +805,42 @@
       font-size: 14px;
       font-weight: 600;
       box-shadow: 0 8px 20px rgba(0,0,0,0.25);
-      transition: transform 0.3s cubic-bezier(0.18, 0.89, 0.32, 1.28);
+      visibility: hidden;
+      pointer-events: none;
+      opacity: 0;
+      transition: transform 0.3s cubic-bezier(0.18, 0.89, 0.32, 1.28), opacity 0.25s ease, visibility 0.25s ease;
       z-index: 2000;
     }
     .toast.show {
       transform: translateX(-50%) translateY(0);
+      visibility: visible;
+      opacity: 1;
     }
 
     @media print {
-      header, .progress-bar-container, .result-actions, .reflection-card {
+      header,
+      .progress-bar-container,
+      .result-actions,
+      .reflection-card,
+      .toast,
+      .modal-overlay,
+      .nav-actions,
+      .scale-guide-card,
+      .resume-banner {
         display: none !important;
       }
       body {
         background: white;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+      main {
+        padding: 0;
+      }
+      .gift-top-card,
+      .chart-item {
+        break-inside: avoid;
+        page-break-inside: avoid;
       }
       .all-rankings-section {
         box-shadow: none;
@@ -755,7 +854,7 @@
   <!-- 헤더 -->
   <header>
     <div class="header-container">
-      <a href="#" class="brand" onclick="location.reload(); return false;">
+      <a href="#" class="brand" onclick="goHome(); return false;">
         <div class="brand-cross">+</div>
         <div class="brand-title">교회 영적 은사 발견 테스트</div>
       </a>
@@ -789,6 +888,17 @@
           <div class="info-box">
             <h4>4점 척도 (0~3점)</h4>
             <p>전혀 아님(0)부터 항상 그렇다(3)까지</p>
+          </div>
+        </div>
+
+        <div id="resumeBanner" class="resume-banner" style="display: none;">
+          <div class="resume-banner-text">
+            <strong>진행 중인 검사가 저장되어 있습니다.</strong>
+            <span id="resumeBannerDetail">0/133문항 완료 (Step 1/14)</span>
+          </div>
+          <div class="resume-banner-actions">
+            <button type="button" class="btn-resume" onclick="resumeSavedTest()">이어서 검사하기</button>
+            <button type="button" class="btn-reset-saved" onclick="discardSavedProgress()">처음부터 새로</button>
           </div>
         </div>
 
@@ -835,9 +945,9 @@
     <!-- 3. 결과 리포트 화면 -->
     <section id="viewResult" class="view-section">
       <div class="result-header">
-        <span class="result-badge">진단 완료</span>
+        <span id="resultBadge" class="result-badge">진단 완료</span>
         <h1 class="result-title"><span id="resUserName">성도</span> 님의 영적 은사 프로파일</h1>
-        <p class="result-subtitle">133문항 합산 채점 결과 도출된 나의 대표 은사입니다.</p>
+        <p id="resultSubtitle" class="result-subtitle">133문항 합산 채점 결과 도출된 나의 대표 은사입니다.</p>
       </div>
 
       <!-- TOP 3 주은사 / 부은사 카드 -->
@@ -868,7 +978,7 @@
           <button class="btn-share" onclick="copyResultLink()">결과 링크 복사</button>
           <button class="btn-share" onclick="window.print()">결과지 인쇄 / PDF 저장</button>
         </div>
-        <button class="btn-primary" onclick="restartTest()">다시 검사하기</button>
+        <button id="btnRestartTest" class="btn-primary" onclick="restartTest()">다시 검사하기</button>
       </div>
     </section>
 
@@ -2226,12 +2336,17 @@ const GIFT_QUESTIONS = [
     const STEP_SIZE = 10; // 페이지당 10문항
     const TOTAL_QUESTIONS = 133;
     const TOTAL_STEPS = Math.ceil(TOTAL_QUESTIONS / STEP_SIZE); // 14단계
+    const STORAGE_KEY = "spiritual_gift_test_progress_v1";
 
     let currentStep = 1;
     let userAnswers = {};
+    let userName = "";
+    let lastResultScores = null;
+    let isSharedResultView = false;
+    let toastTimer = null;
+
     const SAMPLE_SHEET_ANSWERS = {"1": 3, "2": 0, "3": 0, "4": 0, "5": 2, "6": 1, "7": 1, "8": 2, "9": 1, "10": 2, "11": 1, "12": 1, "13": 0, "14": 1, "15": 1, "16": 1, "17": 1, "18": 1, "19": 0, "20": 3, "21": 0, "22": 0, "23": 2, "24": 2, "25": 0, "26": 0, "27": 3, "28": 0, "29": 2, "30": 1, "31": 1, "32": 3, "33": 1, "34": 0, "35": 0, "36": 1, "37": 2, "38": 0, "39": 3, "40": 0, "41": 1, "42": 0, "43": 1, "44": 1, "45": 0, "46": 1, "47": 0, "48": 1, "49": 1, "50": 0, "51": 1, "52": 0, "53": 0, "54": 1, "55": 0, "56": 1, "57": 2, "58": 3, "59": 2, "60": 1, "61": 0, "62": 1, "63": 0, "64": 0, "65": 3, "66": 1, "67": 1, "68": 0, "69": 3, "70": 1, "71": 2, "72": 1, "73": 2, "74": 0, "75": 1, "76": 1, "77": 2, "78": 1, "79": 1, "80": 0, "81": 1, "82": 0, "83": 1, "84": 1, "85": 1, "86": 0, "87": 0, "88": 2, "89": 0, "90": 0, "91": 3, "92": 3, "93": 2, "94": 0, "95": 0, "96": 2, "97": 3, "98": 2, "99": 1, "100": 3, "101": 1, "102": 1, "103": 0, "104": 0, "105": 3, "106": 1, "107": 0, "108": 1, "109": 0, "110": 0, "111": 1, "112": 0, "113": 0, "114": 1, "115": 3, "116": 3, "117": 2, "118": 1, "119": 1, "120": 0, "121": 0, "122": 3, "123": 0, "124": 3, "125": 1, "126": 1, "127": 1, "128": 0, "129": 0, "130": 3, "131": 0, "132": 0, "133": 0};
 
-    
     function loadSampleAndShowResult() {
       userName = document.getElementById("userNameInput").value.trim() || "마스터";
       userAnswers = { ...SAMPLE_SHEET_ANSWERS };
@@ -2239,19 +2354,190 @@ const GIFT_QUESTIONS = [
       document.getElementById("viewSurvey").classList.remove("active");
       finishAndShowResult();
     }
- // { questionId: score (0~3) }
-    let userName = "";
+
+    // 진행 상태 로컬 저장/복원
+    function saveProgress(inProgress = true) {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify({
+          userName,
+          currentStep,
+          userAnswers,
+          inProgress: !!inProgress,
+          updatedAt: Date.now()
+        }));
+      } catch (e) {}
+    }
+
+    function loadSavedProgress() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return null;
+        const parsed = JSON.parse(raw);
+        if (!parsed || typeof parsed !== "object") return null;
+
+        const cleanAnswers = {};
+        if (parsed.userAnswers && typeof parsed.userAnswers === "object") {
+          for (const [k, v] of Object.entries(parsed.userAnswers)) {
+            const qId = Number(k);
+            if (Number.isInteger(qId) && qId >= 1 && qId <= TOTAL_QUESTIONS && Number.isInteger(v) && v >= 0 && v <= 3) {
+              cleanAnswers[qId] = v;
+            }
+          }
+        }
+
+        const stepNum = Number(parsed.currentStep);
+        const safeStep = Number.isInteger(stepNum) ? Math.max(1, Math.min(TOTAL_STEPS, stepNum)) : 1;
+        const safeName = typeof parsed.userName === "string" ? parsed.userName.trim().slice(0, 20) : "";
+
+        return {
+          userName: safeName || "성도",
+          currentStep: safeStep,
+          userAnswers: cleanAnswers,
+          inProgress: !!parsed.inProgress
+        };
+      } catch (e) {
+        return null;
+      }
+    }
+
+    function clearSavedProgress() {
+      try {
+        localStorage.removeItem(STORAGE_KEY);
+      } catch (e) {}
+    }
+
+    // 결과 URL 인코딩/디코딩
+    function encodeScores(scoresArray) {
+      return scoresArray
+        .map(s => Math.max(0, Math.min(21, Math.round(Number(s) || 0))).toString(36))
+        .join("");
+    }
+
+    function decodeScores(str) {
+      if (typeof str !== "string" || !/^[0-9a-l]{19}$/i.test(str)) {
+        return null;
+      }
+      const scores = [];
+      for (let i = 0; i < str.length; i++) {
+        const val = parseInt(str[i], 36);
+        if (!Number.isInteger(val) || val < 0 || val > 21) {
+          return null;
+        }
+        scores.push(val);
+      }
+      return scores;
+    }
+
+    function buildResultShareUrl(scoresArray, name) {
+      const url = new URL(window.location.href);
+      url.search = "";
+      url.hash = "";
+      url.searchParams.set("s", encodeScores(scoresArray));
+      const cleanName = (name || "").trim().slice(0, 20);
+      if (cleanName && cleanName !== "성도") {
+        url.searchParams.set("n", cleanName);
+      }
+      return url.toString();
+    }
+
+    function clearUrlParams() {
+      try {
+        const cleanUrl = window.location.pathname + window.location.hash;
+        window.history.replaceState(null, "", cleanUrl);
+      } catch (e) {}
+    }
+
+    function parseSharedResultFromUrl() {
+      try {
+        const params = new URLSearchParams(window.location.search);
+        const scores = decodeScores(params.get("s"));
+        if (!scores) return null;
+        const rawName = (params.get("n") || "").trim().slice(0, 20);
+        return {
+          scores,
+          name: rawName || "성도"
+        };
+      } catch (e) {
+        return null;
+      }
+    }
+
+    function renderResumeBanner() {
+      const banner = document.getElementById("resumeBanner");
+      const detail = document.getElementById("resumeBannerDetail");
+      if (!banner || !detail) return;
+      const saved = loadSavedProgress();
+      const answeredCount = saved ? Object.keys(saved.userAnswers).length : 0;
+      if (saved && (answeredCount > 0 || saved.currentStep > 1)) {
+        const namePrefix = saved.userName && saved.userName !== "성도" ? `${saved.userName} 님 · ` : "";
+        detail.innerText = `${namePrefix}${answeredCount}/${TOTAL_QUESTIONS}문항 완료 (Step ${saved.currentStep}/${TOTAL_STEPS})`;
+        banner.style.display = "flex";
+      } else {
+        banner.style.display = "none";
+      }
+    }
+
+    function resumeSavedTest() {
+      const saved = loadSavedProgress();
+      if (!saved) {
+        renderResumeBanner();
+        return;
+      }
+      userName = saved.userName || "성도";
+      currentStep = saved.currentStep;
+      userAnswers = saved.userAnswers;
+      document.getElementById("userNameInput").value = userName === "성도" ? "" : userName;
+      saveProgress(true);
+
+      document.getElementById("viewIntro").classList.remove("active");
+      document.getElementById("viewResult").classList.remove("active");
+      document.getElementById("viewSurvey").classList.add("active");
+      document.getElementById("headerStepIndicator").style.display = "block";
+
+      renderCurrentStep();
+      updateProgress();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function discardSavedProgress() {
+      clearSavedProgress();
+      userAnswers = {};
+      currentStep = 1;
+      renderResumeBanner();
+      showToast("저장된 진행 기록을 초기화했습니다.");
+    }
+
+    function goHome() {
+      const surveyActive = document.getElementById("viewSurvey").classList.contains("active");
+      if (surveyActive) {
+        saveProgress(false);
+      }
+      clearUrlParams();
+      isSharedResultView = false;
+      document.getElementById("viewSurvey").classList.remove("active");
+      document.getElementById("viewResult").classList.remove("active");
+      document.getElementById("viewIntro").classList.add("active");
+      document.getElementById("headerStepIndicator").style.display = "none";
+      renderResumeBanner();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
 
     // 1. 테스트 시작
     function startTest() {
       const nameInput = document.getElementById("userNameInput").value.trim();
       userName = nameInput || "성도";
+      userAnswers = {};
+      currentStep = 1;
+      isSharedResultView = false;
+      lastResultScores = null;
+      clearUrlParams();
+      saveProgress(true);
 
       document.getElementById("viewIntro").classList.remove("active");
+      document.getElementById("viewResult").classList.remove("active");
       document.getElementById("viewSurvey").classList.add("active");
       document.getElementById("headerStepIndicator").style.display = "block";
 
-      currentStep = 1;
       renderCurrentStep();
       updateProgress();
       window.scrollTo({ top: 0, behavior: "smooth" });
@@ -2259,6 +2545,7 @@ const GIFT_QUESTIONS = [
 
     // 2. 현재 스텝 문항 렌더링
     function renderCurrentStep() {
+      currentStep = Math.max(1, Math.min(TOTAL_STEPS, currentStep));
       document.getElementById("currentStepHeader").innerText = currentStep;
       const startIdx = (currentStep - 1) * STEP_SIZE;
       const endIdx = Math.min(startIdx + STEP_SIZE, TOTAL_QUESTIONS);
@@ -2271,8 +2558,6 @@ const GIFT_QUESTIONS = [
         const card = document.createElement("div");
         card.className = "question-card" + (userAnswers[q.id] !== undefined ? " answered" : "");
         card.id = `qCard_${q.id}`;
-
-        const isAnswered = userAnswers[q.id] !== undefined;
 
         card.innerHTML = `
           <div class="question-header">
@@ -2314,6 +2599,7 @@ const GIFT_QUESTIONS = [
     // 3. 점수 선택
     function selectOption(qId, score) {
       userAnswers[qId] = score;
+      saveProgress(true);
 
       // 카드 선택 UI 업데이트
       const card = document.getElementById(`qCard_${qId}`);
@@ -2379,6 +2665,7 @@ const GIFT_QUESTIONS = [
 
       if (currentStep < TOTAL_STEPS) {
         currentStep++;
+        saveProgress(true);
         renderCurrentStep();
         window.scrollTo({ top: 0, behavior: "smooth" });
       } else {
@@ -2390,6 +2677,7 @@ const GIFT_QUESTIONS = [
     function prevStep() {
       if (currentStep > 1) {
         currentStep--;
+        saveProgress(true);
         renderCurrentStep();
         window.scrollTo({ top: 0, behavior: "smooth" });
       }
@@ -2397,31 +2685,49 @@ const GIFT_QUESTIONS = [
 
     // 6. 점수 계산 및 결과 렌더링
     function finishAndShowResult() {
-      document.getElementById("viewSurvey").classList.remove("active");
-      document.getElementById("viewResult").classList.add("active");
-      document.getElementById("headerStepIndicator").style.display = "none";
-      document.getElementById("resUserName").innerText = userName;
-
-      // 19개 은사별 점수 합산
-      const categoryScores = GIFT_CATEGORIES.map(cat => {
-        return {
-          ...cat,
-          score: 0,
-          maxScore: 21,
-          questionIds: []
-        };
-      });
+      const scoresByCatId = new Array(GIFT_CATEGORIES.length).fill(0);
 
       // 133개 문항 순회
       for (let qId = 1; qId <= TOTAL_QUESTIONS; qId++) {
         const catIdx = ((qId - 1) % 19);
         const score = userAnswers[qId] !== undefined ? userAnswers[qId] : 0;
-        categoryScores[catIdx].score += score;
-        categoryScores[catIdx].questionIds.push(qId);
+        scoresByCatId[catIdx] += score;
       }
 
-      // 점수 내림차순 정렬
-      categoryScores.sort((a, b) => b.score - a.score);
+      clearSavedProgress();
+      renderResultReport(scoresByCatId, userName, false);
+      try {
+        window.history.replaceState(null, "", buildResultShareUrl(scoresByCatId, userName));
+      } catch (e) {}
+    }
+
+    function renderResultReport(scoresByCatId, displayName, isShared) {
+      lastResultScores = scoresByCatId.slice();
+      userName = (displayName || "").trim().slice(0, 20) || "성도";
+      isSharedResultView = !!isShared;
+
+      document.getElementById("viewIntro").classList.remove("active");
+      document.getElementById("viewSurvey").classList.remove("active");
+      document.getElementById("viewResult").classList.add("active");
+      document.getElementById("headerStepIndicator").style.display = "none";
+      document.getElementById("resUserName").innerText = userName;
+
+      document.getElementById("resultBadge").innerText = isSharedResultView ? "공유된 진단 결과" : "진단 완료";
+      document.getElementById("resultSubtitle").innerText = isSharedResultView
+        ? "공유받은 영적 은사 진단 프로파일입니다. 각 은사를 클릭해 상세 해설을 볼 수 있습니다."
+        : "133문항 합산 채점 결과 도출된 나의 대표 은사입니다.";
+      document.getElementById("btnRestartTest").innerText = isSharedResultView ? "나도 은사 테스트 해보기" : "다시 검사하기";
+
+      const categoryScores = GIFT_CATEGORIES.map((cat, idx) => {
+        return {
+          ...cat,
+          score: scoresByCatId[idx] || 0,
+          maxScore: 21
+        };
+      });
+
+      // 점수 내림차순 정렬 (동점 시 id 오름차순)
+      categoryScores.sort((a, b) => (b.score - a.score) || (a.id - b.id));
 
       // TOP 3 주은사 / 부은사 카드 렌더링
       const topContainer = document.getElementById("topGiftsContainer");
@@ -2520,31 +2826,109 @@ const GIFT_QUESTIONS = [
     }
 
     // 8. 공유 및 토스트
+    function fallbackCopyText(text) {
+      const textarea = document.createElement("textarea");
+      textarea.value = text;
+      textarea.setAttribute("readonly", "");
+      textarea.style.position = "fixed";
+      textarea.style.left = "-9999px";
+      textarea.style.top = "0";
+      document.body.appendChild(textarea);
+      textarea.select();
+      textarea.setSelectionRange(0, text.length);
+      let ok = false;
+      try {
+        ok = document.execCommand("copy");
+      } catch (e) {
+        ok = false;
+      }
+      document.body.removeChild(textarea);
+      return ok;
+    }
+
     function copyResultLink() {
-      navigator.clipboard.writeText(window.location.href).then(() => {
-        showToast("웹사이트 링크가 복사되었습니다.");
-      }).catch(() => {
-        showToast("링크 복사를 지원하지 않는 브라우저입니다.");
-      });
+      if (!lastResultScores) return;
+      const shareUrl = buildResultShareUrl(lastResultScores, userName);
+
+      if (navigator.clipboard && window.isSecureContext) {
+        navigator.clipboard.writeText(shareUrl).then(() => {
+          showToast("결과 공유 링크가 복사되었습니다.");
+        }).catch(() => {
+          if (fallbackCopyText(shareUrl)) {
+            showToast("결과 공유 링크가 복사되었습니다.");
+          } else {
+            showToast("링크 복사에 실패했습니다. 주소창의 링크를 복사해 주세요.");
+          }
+        });
+      } else if (fallbackCopyText(shareUrl)) {
+        showToast("결과 공유 링크가 복사되었습니다.");
+      } else {
+        showToast("링크 복사에 실패했습니다. 주소창의 링크를 복사해 주세요.");
+      }
     }
 
     function showToast(msg) {
       const toast = document.getElementById("toast");
       toast.innerText = msg;
       toast.classList.add("show");
-      setTimeout(() => {
+      if (toastTimer) {
+        clearTimeout(toastTimer);
+      }
+      toastTimer = setTimeout(() => {
         toast.classList.remove("show");
+        toastTimer = null;
       }, 2500);
     }
 
     function restartTest() {
-      if (confirm("정말로 다시 테스트하시겠습니까? 현재 결과는 초기화됩니다.")) {
-        userAnswers = {};
-        document.getElementById("viewResult").classList.remove("active");
-        document.getElementById("viewIntro").classList.add("active");
-        window.scrollTo({ top: 0, behavior: "smooth" });
+      if (!isSharedResultView && !confirm("정말로 다시 테스트하시겠습니까? 현재 결과는 초기화됩니다.")) {
+        return;
       }
+      userAnswers = {};
+      currentStep = 1;
+      lastResultScores = null;
+      isSharedResultView = false;
+      clearSavedProgress();
+      clearUrlParams();
+      document.getElementById("viewResult").classList.remove("active");
+      document.getElementById("viewSurvey").classList.remove("active");
+      document.getElementById("viewIntro").classList.add("active");
+      document.getElementById("headerStepIndicator").style.display = "none";
+      renderResumeBanner();
+      window.scrollTo({ top: 0, behavior: "smooth" });
     }
+
+    // 9. 초기 로드: 공유 결과 URL 또는 저장된 설문 진행 복원
+    function initApp() {
+      const shared = parseSharedResultFromUrl();
+      if (shared) {
+        renderResultReport(shared.scores, shared.name, true);
+        return;
+      }
+
+      const saved = loadSavedProgress();
+      if (saved) {
+        const answeredCount = Object.keys(saved.userAnswers).length;
+        if (saved.inProgress && (answeredCount > 0 || saved.currentStep > 1)) {
+          userName = saved.userName || "성도";
+          currentStep = saved.currentStep;
+          userAnswers = saved.userAnswers;
+          document.getElementById("userNameInput").value = userName === "성도" ? "" : userName;
+
+          document.getElementById("viewIntro").classList.remove("active");
+          document.getElementById("viewSurvey").classList.add("active");
+          document.getElementById("headerStepIndicator").style.display = "block";
+
+          renderCurrentStep();
+          updateProgress();
+          showToast(`이전 진행 내용(${answeredCount}/${TOTAL_QUESTIONS}문항)을 불러왔습니다.`);
+          return;
+        }
+      }
+      renderResumeBanner();
+    }
+
+    document.addEventListener("DOMContentLoaded", initApp);
   </script>
 </body>
 </html>
